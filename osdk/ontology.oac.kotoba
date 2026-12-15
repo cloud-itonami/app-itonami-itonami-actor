@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-itonami-actor
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.itonamifactoryoperationsobserver.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-itonami-actor")
+  (:iri-base "https://itonami.cloud/ns/itonami-factory-operations-observer#")
+
+  (class :itonami-factory-operations-observer/FactoryStation
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-factory-operations-observer/DomainGovernedArtifact])
+    (:primary-key :itonami-factory-operations-observer/entityId)
+    (:required [:itonami-factory-operations-observer/entityId :itonami-factory-operations-observer/stationCode :itonami-factory-operations-observer/lineName :itonami-factory-operations-observer/operationalStatus :itonami-factory-operations-observer/lastObservedAt])
+    (:invariant "A FactoryStation must exist within the registered observation scope before any DiagnosticFinding or FleetTelemetryRecord can be associated w")
+    (:meaning "Defines the boundary of stations and lines that Itonami is permitted to observe."))
+
+  (class :itonami-factory-operations-observer/DiagnosticFinding
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-factory-operations-observer/DomainGovernedArtifact])
+    (:primary-key :itonami-factory-operations-observer/entityId)
+    (:required [:itonami-factory-operations-observer/entityId :itonami-factory-operations-observer/findingType :itonami-factory-operations-observer/severityLevel :itonami-factory-operations-observer/confidenceScore :itonami-factory-operations-observer/detectedAt :itonami-factory-operations-observer/isResolved])
+    (:invariant "An ImprovementProposal cannot transition to approved status without a non-null reviewedBy field; no proposal may be auto-approved.")
+    (:meaning "Enforces the human-or-Council review gate on all improvement proposals."))
+
+  (class :itonami-factory-operations-observer/ImprovementProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-factory-operations-observer/DomainGovernedArtifact])
+    (:primary-key :itonami-factory-operations-observer/entityId)
+    (:required [:itonami-factory-operations-observer/entityId :itonami-factory-operations-observer/proposalTitle :itonami-factory-operations-observer/proposalBody :itonami-factory-operations-observer/reviewStatus :itonami-factory-operations-observer/reviewedBy])
+    (:invariant "A FleetTelemetryRecord must have a valid sensorId and a non-null ingestedAt timestamp before it can be linked to a FactoryStation.")
+    (:meaning "Marks the boundary between raw sensor ingest and the observation pipeline."))
+
+  (class :itonami-factory-operations-observer/VisionDetection
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-factory-operations-observer/DomainGovernedArtifact])
+    (:primary-key :itonami-factory-operations-observer/entityId)
+    (:required [:itonami-factory-operations-observer/entityId :itonami-factory-operations-observer/detectionClass :itonami-factory-operations-observer/confidenceScore :itonami-factory-operations-observer/captureTimestamp :itonami-factory-operations-observer/isFlaggedForReview])
+    (:invariant "A VisionDetection with isFlaggedForReview set to true must not be automatically promoted into a DiagnosticFinding without operator acknowled")
+    (:meaning "Controls whether a vision detection requires human review before contributing to diagnostics."))
+
+  (class :itonami-factory-operations-observer/FleetTelemetryRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-factory-operations-observer/DomainGovernedArtifact])
+    (:primary-key :itonami-factory-operations-observer/entityId)
+    (:required [:itonami-factory-operations-observer/entityId :itonami-factory-operations-observer/sensorId :itonami-factory-operations-observer/metricName :itonami-factory-operations-observer/metricValue :itonami-factory-operations-observer/ingestedAt])
+    (:invariant "Once an OpsHistoryEntry is created, its occurredAt and eventPayload fields must never be modified; only isArchived may change.")
+    (:meaning "Guarantees that operations history entries are append-only for audit and trend purposes."))
+
+  (class :itonami-factory-operations-observer/OpsHistoryEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-factory-operations-observer/DomainGovernedArtifact])
+    (:primary-key :itonami-factory-operations-observer/entityId)
+    (:required [:itonami-factory-operations-observer/entityId :itonami-factory-operations-observer/eventType :itonami-factory-operations-observer/eventPayload :itonami-factory-operations-observer/occurredAt :itonami-factory-operations-observer/isArchived])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable historical record of an operations event, used for trend analysis and audit trail."))
+
+  (relation :itonami-factory-operations-observer/stationDiagnosticFindings
+    (:from :itonami-factory-operations-observer/FactoryStation)
+    (:to :itonami-factory-operations-observer/DiagnosticFinding)
+    (:foreign-key :itonami-factory-operations-observer/entityId))
+
+  (relation :itonami-factory-operations-observer/findingImprovementProposals
+    (:from :itonami-factory-operations-observer/DiagnosticFinding)
+    (:to :itonami-factory-operations-observer/ImprovementProposal)
+    (:foreign-key :itonami-factory-operations-observer/entityId))
+
+  (relation :itonami-factory-operations-observer/visionDetectionFindings
+    (:from :itonami-factory-operations-observer/VisionDetection)
+    (:to :itonami-factory-operations-observer/DiagnosticFinding)
+    (:foreign-key :itonami-factory-operations-observer/entityId))
+
+  (relation :itonami-factory-operations-observer/fleetTelemetryStation
+    (:from :itonami-factory-operations-observer/FleetTelemetryRecord)
+    (:to :itonami-factory-operations-observer/FactoryStation)
+    (:foreign-key :itonami-factory-operations-observer/entityId))
+
+  (relation :itonami-factory-operations-observer/opsHistoryEntries
+    (:from :itonami-factory-operations-observer/FactoryStation)
+    (:to :itonami-factory-operations-observer/OpsHistoryEntry)
+    (:foreign-key :itonami-factory-operations-observer/entityId))
+
+  (action :itonami-factory-operations-observer/register-factory-station
+    (:target :itonami-factory-operations-observer/FactoryStation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new factory station or production line into the Itonami observation scope."))
+
+  (action :itonami-factory-operations-observer/emit-diagnostic-finding
+    (:target :itonami-factory-operations-observer/DiagnosticFinding)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new diagnostic finding from the analyze or inspect pipeline output."))
+
+  (action :itonami-factory-operations-observer/submit-improvement-proposal
+    (:target :itonami-factory-operations-observer/ImprovementProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generates and submits a new improvement proposal for operator or Council review."))
+
+  (action :itonami-factory-operations-observer/ingest-vision-detection
+    (:target :itonami-factory-operations-observer/VisionDetection)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Ingests a new vision detection event from the scancycle-stream pipeline."))
+
+  (action :itonami-factory-operations-observer/archive-ops-history-entry
+    (:target :itonami-factory-operations-observer/OpsHistoryEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Moves an operations history entry to cold storage after retention policy expiry."))
+
+)

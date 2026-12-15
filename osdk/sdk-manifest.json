@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-itonami-actor-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiItonamiActor",
+  "ontologySha256": "acde50ac737b757b29d48517b2610e0a7395c384f38e4bb2e73d046da6cdfbba",
+  "ontologyMetadataSha256": "3cb71a1d6ff04db9de470d3a78adacd480dec0fd4d765752146a5e5c398cca90",
+  "sdkTreeSha256": "a687959a6cd5a8647198b9502fac055b35fae11352826dfc3a23f38a2ce8fffc",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "4e23d68441f66fc209d87ae9a04a088282fe80c7fd6d97925b582e5746359336"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "8d77219589793b5d684cd2439a987c421e0cd6c8231be0bb6dd29b74a9d5f0a3"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "28c7e01abb60b4d29e6ec9a6e778f2cf330419983c0ad953a0e3d29cd7230bcc"
+    },
+    {
+      "path": "sdk/ontology/actions/archiveOpsHistoryEntry.ts",
+      "sha256": "f89a5001aedc14f7115d2cb91a64a3d3ba97ef7f3fe9c7c75d720b2e2ef74252"
+    },
+    {
+      "path": "sdk/ontology/actions/emitDiagnosticFinding.ts",
+      "sha256": "85b5be2fcb573de5972406895025763026e8265f58c4e93cc0c99ecd71c5d136"
+    },
+    {
+      "path": "sdk/ontology/actions/ingestVisionDetection.ts",
+      "sha256": "71a27c789eb1b2c70a1702f4cce91cf705d30ee763a2e951a00c57d8a901881f"
+    },
+    {
+      "path": "sdk/ontology/actions/registerFactoryStation.ts",
+      "sha256": "dbd4e83d33bc94b1f9dc07a27691e8479377e3534bcc89e91bb6a3b572347672"
+    },
+    {
+      "path": "sdk/ontology/actions/submitImprovementProposal.ts",
+      "sha256": "9dd5ac904fa71fc863f2049898839f516db449a4a728f2cb7e5e395f94ec0c11"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ab2313395e2c0891b0a82bfc128b204e3d4c4c9cec1cf6aaacd9f19d7475ca8f"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "7ad44bc54dcd64688810157b81eadeaf895404b52b821682efc1d9902a81c0de"
+    },
+    {
+      "path": "sdk/ontology/objects/DiagnosticFinding.ts",
+      "sha256": "c5e353ff28605262a5b4bbffc8e2175bf5dfa8fc8ce1a7f1a45d6b2cf41c11de"
+    },
+    {
+      "path": "sdk/ontology/objects/FactoryStation.ts",
+      "sha256": "1f1439a3517453a4cca58800df5cc75af0818f4f7011d17bae078249fb26ce02"
+    },
+    {
+      "path": "sdk/ontology/objects/FleetTelemetryRecord.ts",
+      "sha256": "615ff061dadaf534360059588a37d4a6d49b847efa7842be06d18e5c3b32bfa7"
+    },
+    {
+      "path": "sdk/ontology/objects/ImprovementProposal.ts",
+      "sha256": "1619e39c252e6d3fb8503b84befdacf5146316a92ee5e51d8ac8e0e8aa75c812"
+    },
+    {
+      "path": "sdk/ontology/objects/OpsHistoryEntry.ts",
+      "sha256": "7168a902b6aa2cdfa13f05c8ea6c8e585efffabf37efd05752c8c678937ddfbb"
+    },
+    {
+      "path": "sdk/ontology/objects/VisionDetection.ts",
+      "sha256": "7da63c67c7a01dd918c83ac53d45fc7ac728af231d5d475eac8cb972e857c5a2"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
