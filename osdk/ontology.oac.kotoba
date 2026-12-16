@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-itonami-actor")
   (:iri-base "https://itonami.cloud/ns/itonami-factory-operations-observer#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :itonami-factory-operations-observer/FactoryStation
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-factory-operations-observer/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-factory-operations-observer/entityId)
-    (:required [:itonami-factory-operations-observer/entityId :itonami-factory-operations-observer/stationCode :itonami-factory-operations-observer/lineName :itonami-factory-operations-observer/operationalStatus :itonami-factory-operations-observer/lastObservedAt])
-    (:invariant "A FactoryStation must exist within the registered observation scope before any DiagnosticFinding or FleetTelemetryRecord can be associated w")
-    (:meaning "Defines the boundary of stations and lines that Itonami is permitted to observe."))
-
-  (class :itonami-factory-operations-observer/DiagnosticFinding
-    (:extends [:kotoba/Resource])
-    (:implements [:itonami-factory-operations-observer/DomainGovernedArtifact])
-    (:primary-key :itonami-factory-operations-observer/entityId)
-    (:required [:itonami-factory-operations-observer/entityId :itonami-factory-operations-observer/findingType :itonami-factory-operations-observer/severityLevel :itonami-factory-operations-observer/confidenceScore :itonami-factory-operations-observer/detectedAt :itonami-factory-operations-observer/isResolved])
-    (:invariant "An ImprovementProposal cannot transition to approved status without a non-null reviewedBy field; no proposal may be auto-approved.")
-    (:meaning "Enforces the human-or-Council review gate on all improvement proposals."))
-
-  (class :itonami-factory-operations-observer/ImprovementProposal
-    (:extends [:kotoba/Resource])
-    (:implements [:itonami-factory-operations-observer/DomainGovernedArtifact])
-    (:primary-key :itonami-factory-operations-observer/entityId)
-    (:required [:itonami-factory-operations-observer/entityId :itonami-factory-operations-observer/proposalTitle :itonami-factory-operations-observer/proposalBody :itonami-factory-operations-observer/reviewStatus :itonami-factory-operations-observer/reviewedBy])
-    (:invariant "A FleetTelemetryRecord must have a valid sensorId and a non-null ingestedAt timestamp before it can be linked to a FactoryStation.")
-    (:meaning "Marks the boundary between raw sensor ingest and the observation pipeline."))
-
-  (class :itonami-factory-operations-observer/VisionDetection
-    (:extends [:kotoba/Resource])
-    (:implements [:itonami-factory-operations-observer/DomainGovernedArtifact])
-    (:primary-key :itonami-factory-operations-observer/entityId)
-    (:required [:itonami-factory-operations-observer/entityId :itonami-factory-operations-observer/detectionClass :itonami-factory-operations-observer/confidenceScore :itonami-factory-operations-observer/captureTimestamp :itonami-factory-operations-observer/isFlaggedForReview])
-    (:invariant "A VisionDetection with isFlaggedForReview set to true must not be automatically promoted into a DiagnosticFinding without operator acknowled")
-    (:meaning "Controls whether a vision detection requires human review before contributing to diagnostics."))
+    (:required [:itonami-factory-operations-observer/entityId :itonami-factory-operations-observer/stationCode :itonami-factory-operations-observer/lineName :itonami-factory-operations-observer/isicCode :itonami-factory-operations-observer/active :itonami-factory-operations-observer/registeredAt :itonami-factory-operations-observer/lastObservedAt])
+    (:invariant "A FactoryStation must have at least one active telemetry source; no action may write back to PLC, SCADA, safety interlock, or worker scoring")
+    (:meaning "Defines the boundary of observation for a factory station, ensuring Itonami only observes and never actuates."))
 
   (class :itonami-factory-operations-observer/FleetTelemetryRecord
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-factory-operations-observer/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-factory-operations-observer/entityId)
-    (:required [:itonami-factory-operations-observer/entityId :itonami-factory-operations-observer/sensorId :itonami-factory-operations-observer/metricName :itonami-factory-operations-observer/metricValue :itonami-factory-operations-observer/ingestedAt])
-    (:invariant "Once an OpsHistoryEntry is created, its occurredAt and eventPayload fields must never be modified; only isArchived may change.")
-    (:meaning "Guarantees that operations history entries are append-only for audit and trend purposes."))
+    (:required [:itonami-factory-operations-observer/entityId :itonami-factory-operations-observer/ingestedAt :itonami-factory-operations-observer/sensorId :itonami-factory-operations-observer/metricValue :itonami-factory-operations-observer/metricUnit :itonami-factory-operations-observer/isAnomalous])
+    (:invariant "An ImprovementProposal with executionMode set to VALIDATE_AND_EXECUTE must have requiresCouncilApproval=true on its source DiagnosticFinding")
+    (:meaning "Enforces that all improvement proposals and diagnostic findings require Council or operator approval before any downstream effect."))
+
+  (class :itonami-factory-operations-observer/VisionDetection
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-factory-operations-observer/entityId)
+    (:required [:itonami-factory-operations-observer/entityId :itonami-factory-operations-observer/detectedAt :itonami-factory-operations-observer/confidence :itonami-factory-operations-observer/detectionClass :itonami-factory-operations-observer/imageRef :itonami-factory-operations-observer/reviewed])
+    (:invariant "Once an OpsHistoryEntry has immutable=true, no subsequent action may modify its payloadDigest or occurredAt fields.")
+    (:meaning "Guarantees that all OpsHistoryEntry records are append-only and tamper-evident via payload digests."))
+
+  (class :itonami-factory-operations-observer/DiagnosticFinding
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-factory-operations-observer/entityId)
+    (:required [:itonami-factory-operations-observer/entityId :itonami-factory-operations-observer/findingCode :itonami-factory-operations-observer/severity :itonami-factory-operations-observer/narrative :itonami-factory-operations-observer/emittedAt :itonami-factory-operations-observer/requiresCouncilApproval])
+    (:invariant "A VisionDetection with egressPermitted=false must not be linked to any ImprovementProposal until the egress posture is explicitly overridden")
+    (:meaning "Enforces the Green-Cross ADR-2608130100 egress posture for vision detection data leaving the observation boundary."))
+
+  (class :itonami-factory-operations-observer/ImprovementProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-factory-operations-observer/entityId)
+    (:required [:itonami-factory-operations-observer/entityId :itonami-factory-operations-observer/proposalTitle :itonami-factory-operations-observer/rationale :itonami-factory-operations-observer/estimatedImpact :itonami-factory-operations-observer/submittedAt :itonami-factory-operations-observer/status])
+    (:invariant "A FleetTelemetryRecord's validationDigest must match the digest computed at ingest time; any mismatch invalidates the record for diagnostic")
+    (:meaning "Binds telemetry records to their validation state via SHA-256 digests, ensuring data integrity from ingest to analysis."))
 
   (class :itonami-factory-operations-observer/OpsHistoryEntry
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-factory-operations-observer/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-factory-operations-observer/entityId)
-    (:required [:itonami-factory-operations-observer/entityId :itonami-factory-operations-observer/eventType :itonami-factory-operations-observer/eventPayload :itonami-factory-operations-observer/occurredAt :itonami-factory-operations-observer/isArchived])
+    (:required [:itonami-factory-operations-observer/entityId :itonami-factory-operations-observer/eventType :itonami-factory-operations-observer/actorDid :itonami-factory-operations-observer/occurredAt :itonami-factory-operations-observer/payloadDigest :itonami-factory-operations-observer/immutable])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An immutable historical record of an operations event, used for trend analysis and audit trail."))
+    (:meaning "An immutable audit record of an operational event, decision, or state transition within the Itonami observation pipeline."))
 
-  (relation :itonami-factory-operations-observer/stationDiagnosticFindings
+  (relation :itonami-factory-operations-observer/stationHasTelemetry
     (:from :itonami-factory-operations-observer/FactoryStation)
-    (:to :itonami-factory-operations-observer/DiagnosticFinding)
+    (:to :itonami-factory-operations-observer/FleetTelemetryRecord)
     (:foreign-key :itonami-factory-operations-observer/entityId))
 
-  (relation :itonami-factory-operations-observer/findingImprovementProposals
+  (relation :itonami-factory-operations-observer/stationHasVisionDetection
+    (:from :itonami-factory-operations-observer/FactoryStation)
+    (:to :itonami-factory-operations-observer/VisionDetection)
+    (:foreign-key :itonami-factory-operations-observer/entityId))
+
+  (relation :itonami-factory-operations-observer/findingReferencesStation
+    (:from :itonami-factory-operations-observer/DiagnosticFinding)
+    (:to :itonami-factory-operations-observer/FactoryStation)
+    (:foreign-key :itonami-factory-operations-observer/entityId))
+
+  (relation :itonami-factory-operations-observer/findingYieldsProposal
     (:from :itonami-factory-operations-observer/DiagnosticFinding)
     (:to :itonami-factory-operations-observer/ImprovementProposal)
     (:foreign-key :itonami-factory-operations-observer/entityId))
 
-  (relation :itonami-factory-operations-observer/visionDetectionFindings
-    (:from :itonami-factory-operations-observer/VisionDetection)
-    (:to :itonami-factory-operations-observer/DiagnosticFinding)
-    (:foreign-key :itonami-factory-operations-observer/entityId))
-
-  (relation :itonami-factory-operations-observer/fleetTelemetryStation
-    (:from :itonami-factory-operations-observer/FleetTelemetryRecord)
-    (:to :itonami-factory-operations-observer/FactoryStation)
-    (:foreign-key :itonami-factory-operations-observer/entityId))
-
-  (relation :itonami-factory-operations-observer/opsHistoryEntries
-    (:from :itonami-factory-operations-observer/FactoryStation)
+  (relation :itonami-factory-operations-observer/proposalArchivedInHistory
+    (:from :itonami-factory-operations-observer/ImprovementProposal)
     (:to :itonami-factory-operations-observer/OpsHistoryEntry)
     (:foreign-key :itonami-factory-operations-observer/entityId))
+
+  (cross-relation :itonami-factory-operations-observer/itonamiFactoryOperationsObserverToRepositoryAnchor
+    (:from :itonami-factory-operations-observer/FactoryStation)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :itonami-factory-operations-observer/repositoryAnchorId))
+
+  (cross-relation :itonami-factory-operations-observer/itonamiFactoryOperationsObserverToCanonicalParent
+    (:from :itonami-factory-operations-observer/FactoryStation)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :itonami-factory-operations-observer/canonicalTargetId))
 
   (action :itonami-factory-operations-observer/register-factory-station
     (:target :itonami-factory-operations-observer/FactoryStation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new factory station or production line into the Itonami observation scope."))
-
-  (action :itonami-factory-operations-observer/emit-diagnostic-finding
-    (:target :itonami-factory-operations-observer/DiagnosticFinding)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Creates a new diagnostic finding from the analyze or inspect pipeline output."))
-
-  (action :itonami-factory-operations-observer/submit-improvement-proposal
-    (:target :itonami-factory-operations-observer/ImprovementProposal)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Generates and submits a new improvement proposal for operator or Council review."))
+    (:meaning "Registers a new factory station or production line into the Itonami observation ontology for monitoring."))
 
   (action :itonami-factory-operations-observer/ingest-vision-detection
     (:target :itonami-factory-operations-observer/VisionDetection)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Ingests a new vision detection event from the scancycle-stream pipeline."))
+    (:meaning "Ingests a vision pipeline detection event, linking it to the relevant factory station for diagnostic analysis."))
+
+  (action :itonami-factory-operations-observer/emit-diagnostic-finding
+    (:target :itonami-factory-operations-observer/DiagnosticFinding)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Emits a new diagnostic finding synthesized from telemetry and vision data, gated by Council and operator approval."))
+
+  (action :itonami-factory-operations-observer/submit-improvement-proposal
+    (:target :itonami-factory-operations-observer/ImprovementProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits an improvement proposal derived from a diagnostic finding, routed to human review or Council."))
 
   (action :itonami-factory-operations-observer/archive-ops-history-entry
     (:target :itonami-factory-operations-observer/OpsHistoryEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Moves an operations history entry to cold storage after retention policy expiry."))
+    (:meaning "Archives an operational history entry, sealing it as immutable for audit and compliance purposes."))
 
 )

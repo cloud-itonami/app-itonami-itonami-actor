@@ -2,8 +2,8 @@
   "actionTypes": {
     "archive-ops-history-entry": {
       "apiName": "archive-ops-history-entry",
-      "description": "Moves an operations history entry to cold storage after retention policy expiry.",
-      "displayName": "Archive Operations History Entry",
+      "description": "Archives an operational history entry, sealing it as immutable for audit and compliance purposes.",
+      "displayName": "Archive Ops History Entry",
       "operations": [
         {
           "objectTypeApiName": "OpsHistoryEntry",
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "actorDid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorDid",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -35,15 +53,6 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "eventPayload": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EventPayload",
           "required": true,
           "typeClasses": []
         },
@@ -118,12 +127,12 @@
             }
           }
         },
-        "isArchived": {
+        "immutable": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsArchived",
+          "displayName": "Immutable",
           "required": false,
           "typeClasses": []
         },
@@ -134,6 +143,33 @@
           "description": "",
           "displayName": "OccurredAt",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "payloadDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PayloadDigest",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +196,7 @@
     },
     "emit-diagnostic-finding": {
       "apiName": "emit-diagnostic-finding",
-      "description": "Creates a new diagnostic finding from the analyze or inspect pipeline output.",
+      "description": "Emits a new diagnostic finding synthesized from telemetry and vision data, gated by Council and operator approval.",
       "displayName": "Emit Diagnostic Finding",
       "operations": [
         {
@@ -169,13 +205,13 @@
         }
       ],
       "parameters": {
-        "confidenceScore": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ConfidenceScore",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -187,15 +223,6 @@
           "required": true,
           "typeClasses": []
         },
-        "detectedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DetectedAt",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
@@ -203,6 +230,15 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
+          "typeClasses": []
+        },
+        "emittedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EmittedAt",
+          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -241,12 +277,12 @@
             }
           }
         },
-        "findingType": {
+        "findingCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "FindingType",
+          "displayName": "FindingCode",
           "required": true,
           "typeClasses": []
         },
@@ -285,21 +321,48 @@
             }
           }
         },
-        "isResolved": {
+        "narrative": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Narrative",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "requiresCouncilApproval": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsResolved",
+          "displayName": "RequiresCouncilApproval",
           "required": false,
           "typeClasses": []
         },
-        "severityLevel": {
+        "severity": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SeverityLevel",
+          "displayName": "Severity",
           "required": true,
           "typeClasses": []
         },
@@ -327,7 +390,7 @@
     },
     "ingest-vision-detection": {
       "apiName": "ingest-vision-detection",
-      "description": "Ingests a new vision detection event from the scancycle-stream pipeline.",
+      "description": "Ingests a vision pipeline detection event, linking it to the relevant factory station for diagnostic analysis.",
       "displayName": "Ingest Vision Detection",
       "operations": [
         {
@@ -336,21 +399,21 @@
         }
       ],
       "parameters": {
-        "captureTimestamp": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CaptureTimestamp",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "confidenceScore": {
+        "confidence": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "ConfidenceScore",
+          "displayName": "Confidence",
           "required": true,
           "typeClasses": []
         },
@@ -360,6 +423,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "detectedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DetectedAt",
           "required": true,
           "typeClasses": []
         },
@@ -452,12 +524,39 @@
             }
           }
         },
-        "isFlaggedForReview": {
+        "imageRef": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ImageRef",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsFlaggedForReview",
+          "displayName": "Reviewed",
           "required": false,
           "typeClasses": []
         },
@@ -485,7 +584,7 @@
     },
     "register-factory-station": {
       "apiName": "register-factory-station",
-      "description": "Registers a new factory station or production line into the Itonami observation scope.",
+      "description": "Registers a new factory station or production line into the Itonami observation ontology for monitoring.",
       "displayName": "Register Factory Station",
       "operations": [
         {
@@ -494,6 +593,24 @@
         }
       ],
       "parameters": {
+        "active": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Active",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -583,6 +700,15 @@
             }
           }
         },
+        "isicCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IsicCode",
+          "required": true,
+          "typeClasses": []
+        },
         "lastObservedAt": {
           "dataType": {
             "type": "timestamp"
@@ -601,13 +727,31 @@
           "required": true,
           "typeClasses": []
         },
-        "operationalStatus": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OperationalStatus",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "stationCode": {
@@ -643,7 +787,7 @@
     },
     "submit-improvement-proposal": {
       "apiName": "submit-improvement-proposal",
-      "description": "Generates and submits a new improvement proposal for operator or Council review.",
+      "description": "Submits an improvement proposal derived from a diagnostic finding, routed to human review or Council.",
       "displayName": "Submit Improvement Proposal",
       "operations": [
         {
@@ -652,6 +796,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -676,6 +829,15 @@
           },
           "description": "",
           "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "estimatedImpact": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EstimatedImpact",
           "required": true,
           "typeClasses": []
         },
@@ -741,13 +903,13 @@
             }
           }
         },
-        "proposalBody": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProposalBody",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "proposalTitle": {
@@ -759,21 +921,39 @@
           "required": true,
           "typeClasses": []
         },
-        "reviewStatus": {
+        "rationale": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewStatus",
+          "displayName": "Rationale",
           "required": true,
           "typeClasses": []
         },
-        "reviewedBy": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewedBy",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": false,
+          "typeClasses": []
+        },
+        "submittedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SubmittedAt",
           "required": false,
           "typeClasses": []
         },
@@ -802,117 +982,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-itonami-actor under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DiagnosticFinding": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -921,29 +1093,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "findings",
-          "cardinality": "ONE",
-          "displayName": "findings",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FactoryStation.station-diagnostic-findings.DiagnosticFinding",
+          "apiName": "referencedStations",
+          "cardinality": "MANY",
+          "displayName": "referencedStations",
+          "linkTypeRid": "ri.DiagnosticFinding.finding-references-station.FactoryStation",
           "objectTypeApiName": "FactoryStation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "finding",
+          "apiName": "proposals",
           "cardinality": "MANY",
-          "displayName": "finding",
-          "linkTypeRid": "ri.DiagnosticFinding.finding-improvement-proposals.ImprovementProposal",
+          "displayName": "proposals",
+          "linkTypeRid": "ri.DiagnosticFinding.finding-yields-proposal.ImprovementProposal",
           "objectTypeApiName": "ImprovementProposal",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "findingsRef3",
-          "cardinality": "ONE",
-          "displayName": "findingsRef3",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.VisionDetection.vision-detection-findings.DiagnosticFinding",
-          "objectTypeApiName": "VisionDetection",
           "status": "ACTIVE"
         }
       ],
@@ -951,7 +1113,7 @@
         "aliases": [],
         "apiName": "DiagnosticFinding",
         "datasources": [],
-        "description": "A computed diagnostic observation about a station or line, produced by Itonami's analyze and inspect methods.",
+        "description": "An analytical finding produced by Itonami's analyze pipeline, synthesizing telemetry and vision data into an actionable observation.",
         "displayName": "Diagnostic Finding",
         "icon": {
           "color": "#2D72D2",
@@ -961,12 +1123,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "confidenceScore": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ConfidenceScore",
-            "rid": "ri.DiagnosticFinding.confidenceScore",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DiagnosticFinding.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -985,24 +1147,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "detectedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "DetectedAt",
-            "rid": "ri.DiagnosticFinding.detectedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.DiagnosticFinding.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "emittedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EmittedAt",
+            "rid": "ri.DiagnosticFinding.emittedAt",
             "status": {
               "type": "active"
             },
@@ -1033,12 +1195,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "findingType": {
+          "findingCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FindingType",
-            "rid": "ri.DiagnosticFinding.findingType",
+            "displayName": "FindingCode",
+            "rid": "ri.DiagnosticFinding.findingCode",
             "status": {
               "type": "active"
             },
@@ -1057,24 +1219,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isResolved": {
+          "narrative": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsResolved",
-            "rid": "ri.DiagnosticFinding.isResolved",
+            "displayName": "Narrative",
+            "rid": "ri.DiagnosticFinding.narrative",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "severityLevel": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "SeverityLevel",
-            "rid": "ri.DiagnosticFinding.severityLevel",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DiagnosticFinding.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DiagnosticFinding.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requiresCouncilApproval": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "RequiresCouncilApproval",
+            "rid": "ri.DiagnosticFinding.requiresCouncilApproval",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Severity",
+            "rid": "ri.DiagnosticFinding.severity",
             "status": {
               "type": "active"
             },
@@ -1115,7 +1313,7 @@
     "FactoryStation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1124,28 +1322,46 @@
       },
       "linkTypes": [
         {
-          "apiName": "station",
+          "apiName": "telemetryRecords",
           "cardinality": "MANY",
-          "displayName": "station",
-          "linkTypeRid": "ri.FactoryStation.station-diagnostic-findings.DiagnosticFinding",
-          "objectTypeApiName": "DiagnosticFinding",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "station",
-          "cardinality": "ONE",
-          "displayName": "station",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FleetTelemetryRecord.fleet-telemetry-station.FactoryStation",
+          "displayName": "telemetryRecords",
+          "linkTypeRid": "ri.FactoryStation.station-has-telemetry.FleetTelemetryRecord",
           "objectTypeApiName": "FleetTelemetryRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "stationViaOpsHistoryEntries",
+          "apiName": "visionDetections",
           "cardinality": "MANY",
-          "displayName": "stationViaOpsHistoryEntries",
-          "linkTypeRid": "ri.FactoryStation.ops-history-entries.OpsHistoryEntry",
-          "objectTypeApiName": "OpsHistoryEntry",
+          "displayName": "visionDetections",
+          "linkTypeRid": "ri.FactoryStation.station-has-vision-detection.VisionDetection",
+          "objectTypeApiName": "VisionDetection",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "finding",
+          "cardinality": "ONE",
+          "displayName": "finding",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DiagnosticFinding.finding-references-station.FactoryStation",
+          "objectTypeApiName": "DiagnosticFinding",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-factory-operations-observer-to-repository-anchor.FactoryStation",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-factory-operations-observer-to-canonical-parent.FactoryStation",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1153,7 +1369,7 @@
         "aliases": [],
         "apiName": "FactoryStation",
         "datasources": [],
-        "description": "A physical production station or line within the Tamaki organism's factory network, observed but never actuated by Itonami.",
+        "description": "A registered production station or line within the Tamaki organism's factory network, observed but never actuated by Itonami.",
         "displayName": "Factory Station",
         "icon": {
           "color": "#2D72D2",
@@ -1163,6 +1379,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "active": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Active",
+            "rid": "ri.FactoryStation.active",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FactoryStation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1223,6 +1463,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isicCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IsicCode",
+            "rid": "ri.FactoryStation.isicCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "lastObservedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1247,12 +1499,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "operationalStatus": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OperationalStatus",
-            "rid": "ri.FactoryStation.operationalStatus",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FactoryStation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.FactoryStation.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FactoryStation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1305,7 +1581,7 @@
     "FleetTelemetryRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1314,10 +1590,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "telemetryRecord",
-          "cardinality": "MANY",
-          "displayName": "telemetryRecord",
-          "linkTypeRid": "ri.FleetTelemetryRecord.fleet-telemetry-station.FactoryStation",
+          "apiName": "station",
+          "cardinality": "ONE",
+          "displayName": "station",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.FactoryStation.station-has-telemetry.FleetTelemetryRecord",
           "objectTypeApiName": "FactoryStation",
           "status": "ACTIVE"
         }
@@ -1326,7 +1603,7 @@
         "aliases": [],
         "apiName": "FleetTelemetryRecord",
         "datasources": [],
-        "description": "A telemetry data point ingested from the fleet-ops seed stream, representing sensor or machine-state readings across the factory network.",
+        "description": "A single telemetry data point ingested from a factory station, representing sensor or MES readings at a point in time.",
         "displayName": "Fleet Telemetry Record",
         "icon": {
           "color": "#2D72D2",
@@ -1336,6 +1613,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FleetTelemetryRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1408,12 +1697,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "metricName": {
+          "isAnomalous": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsAnomalous",
+            "rid": "ri.FleetTelemetryRecord.isAnomalous",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "metricUnit": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MetricName",
-            "rid": "ri.FleetTelemetryRecord.metricName",
+            "displayName": "MetricUnit",
+            "rid": "ri.FleetTelemetryRecord.metricUnit",
             "status": {
               "type": "active"
             },
@@ -1426,6 +1727,30 @@
             },
             "displayName": "MetricValue",
             "rid": "ri.FleetTelemetryRecord.metricValue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FleetTelemetryRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FleetTelemetryRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1478,7 +1803,7 @@
     "ImprovementProposal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1487,12 +1812,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "proposals",
+          "apiName": "sourceFinding",
           "cardinality": "ONE",
-          "displayName": "proposals",
+          "displayName": "sourceFinding",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DiagnosticFinding.finding-improvement-proposals.ImprovementProposal",
+          "linkTypeRid": "ri.DiagnosticFinding.finding-yields-proposal.ImprovementProposal",
           "objectTypeApiName": "DiagnosticFinding",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "historyEntries",
+          "cardinality": "MANY",
+          "displayName": "historyEntries",
+          "linkTypeRid": "ri.ImprovementProposal.proposal-archived-in-history.OpsHistoryEntry",
+          "objectTypeApiName": "OpsHistoryEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1500,7 +1833,7 @@
         "aliases": [],
         "apiName": "ImprovementProposal",
         "datasources": [],
-        "description": "An actionable recommendation generated by Itonami, routed to a human operator or Council for review — never sent directly to PLC or SCADA.",
+        "description": "A recommendation for operational improvement generated by Itonami, routed to a human operator or Council for review — never directly to PLC, SCADA, or safety interlocks.",
         "displayName": "Improvement Proposal",
         "icon": {
           "color": "#2D72D2",
@@ -1510,6 +1843,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ImprovementProposal.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1546,6 +1891,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "estimatedImpact": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "EstimatedImpact",
+            "rid": "ri.ImprovementProposal.estimatedImpact",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1570,12 +1927,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposalBody": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProposalBody",
-            "rid": "ri.ImprovementProposal.proposalBody",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ImprovementProposal.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1594,24 +1951,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewStatus": {
+          "rationale": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewStatus",
-            "rid": "ri.ImprovementProposal.reviewStatus",
+            "displayName": "Rationale",
+            "rid": "ri.ImprovementProposal.rationale",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewedBy": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewedBy",
-            "rid": "ri.ImprovementProposal.reviewedBy",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ImprovementProposal.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.ImprovementProposal.status",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submittedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SubmittedAt",
+            "rid": "ri.ImprovementProposal.submittedAt",
             "status": {
               "type": "active"
             },
@@ -1652,7 +2033,7 @@
     "OpsHistoryEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1661,12 +2042,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "historyEntries",
+          "apiName": "proposal",
           "cardinality": "ONE",
-          "displayName": "historyEntries",
+          "displayName": "proposal",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FactoryStation.ops-history-entries.OpsHistoryEntry",
-          "objectTypeApiName": "FactoryStation",
+          "linkTypeRid": "ri.ImprovementProposal.proposal-archived-in-history.OpsHistoryEntry",
+          "objectTypeApiName": "ImprovementProposal",
           "status": "ACTIVE"
         }
       ],
@@ -1674,8 +2055,8 @@
         "aliases": [],
         "apiName": "OpsHistoryEntry",
         "datasources": [],
-        "description": "An immutable historical record of an operations event, used for trend analysis and audit trail.",
-        "displayName": "Operations History Entry",
+        "description": "An immutable audit record of an operational event, decision, or state transition within the Itonami observation pipeline.",
+        "displayName": "Ops History Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1684,6 +2065,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "actorDid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActorDid",
+            "rid": "ri.OpsHistoryEntry.actorDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OpsHistoryEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1714,18 +2119,6 @@
             },
             "displayName": "EntityId",
             "rid": "ri.OpsHistoryEntry.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "eventPayload": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EventPayload",
-            "rid": "ri.OpsHistoryEntry.eventPayload",
             "status": {
               "type": "active"
             },
@@ -1768,12 +2161,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isArchived": {
+          "immutable": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsArchived",
-            "rid": "ri.OpsHistoryEntry.isArchived",
+            "displayName": "Immutable",
+            "rid": "ri.OpsHistoryEntry.immutable",
             "status": {
               "type": "active"
             },
@@ -1786,6 +2179,42 @@
             },
             "displayName": "OccurredAt",
             "rid": "ri.OpsHistoryEntry.occurredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OpsHistoryEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "payloadDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PayloadDigest",
+            "rid": "ri.OpsHistoryEntry.payloadDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OpsHistoryEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1826,7 +2255,7 @@
     "VisionDetection": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1835,11 +2264,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "detection",
-          "cardinality": "MANY",
-          "displayName": "detection",
-          "linkTypeRid": "ri.VisionDetection.vision-detection-findings.DiagnosticFinding",
-          "objectTypeApiName": "DiagnosticFinding",
+          "apiName": "station",
+          "cardinality": "ONE",
+          "displayName": "station",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.FactoryStation.station-has-vision-detection.VisionDetection",
+          "objectTypeApiName": "FactoryStation",
           "status": "ACTIVE"
         }
       ],
@@ -1847,7 +2277,7 @@
         "aliases": [],
         "apiName": "VisionDetection",
         "datasources": [],
-        "description": "A single detection event from the vision-detections seed stream, capturing observed visual anomalies or quality signals.",
+        "description": "A detection event produced by the vision pipeline, identifying anomalies, defects, or notable events at a factory station.",
         "displayName": "Vision Detection",
         "icon": {
           "color": "#2D72D2",
@@ -1857,24 +2287,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "captureTimestamp": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CaptureTimestamp",
-            "rid": "ri.VisionDetection.captureTimestamp",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VisionDetection.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "confidenceScore": {
+          "confidence": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "ConfidenceScore",
-            "rid": "ri.VisionDetection.confidenceScore",
+            "displayName": "Confidence",
+            "rid": "ri.VisionDetection.confidence",
             "status": {
               "type": "active"
             },
@@ -1887,6 +2317,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.VisionDetection.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "detectedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DetectedAt",
+            "rid": "ri.VisionDetection.detectedAt",
             "status": {
               "type": "active"
             },
@@ -1953,12 +2395,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFlaggedForReview": {
+          "imageRef": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ImageRef",
+            "rid": "ri.VisionDetection.imageRef",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VisionDetection.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VisionDetection.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsFlaggedForReview",
-            "rid": "ri.VisionDetection.isFlaggedForReview",
+            "displayName": "Reviewed",
+            "rid": "ri.VisionDetection.reviewed",
             "status": {
               "type": "active"
             },
@@ -1995,54 +2473,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiFactoryOperationsObserverGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "itonamiFactoryOperationsObserverGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-factory-operations-observer-to-repository-anchor.FactoryStation",
+          "objectTypeApiName": "FactoryStation",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiFactoryOperationsObserverDomainItems",
+          "cardinality": "MANY",
+          "displayName": "itonamiFactoryOperationsObserverDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-factory-operations-observer-to-canonical-parent.FactoryStation",
+          "objectTypeApiName": "FactoryStation",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiItonamiActor",
-    "description": "Ontology for the Itonami operations-observation organ of the Tamaki artificial organism, modelling station diagnostics, improvement proposals, vision detections, fleet telemetry, and operator-gated re",
+    "description": "Ontology for the Itonami operations-observation organ of the Tamaki artificial organism, modelling factory stations, fleet telemetry, vision detections, diagnostic findings, improvement proposals, and",
     "displayName": "Itonami Factory Operations Observer",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-itonami-actor-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

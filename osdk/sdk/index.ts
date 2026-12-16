@@ -14,7 +14,9 @@ export {
   DiagnosticFinding,
   FactoryStation,
   FleetTelemetryRecord,
+  RepositoryAnchor,
   ImprovementProposal,
+  SekaiShushuDomain,
   OpsHistoryEntry,
   VisionDetection,
 } from './ontology/objects.js';

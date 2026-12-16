@@ -3,7 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FactoryStation } from './FactoryStation.js';
 import type { ImprovementProposal } from './ImprovementProposal.js';
-import type { VisionDetection } from './VisionDetection.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,32 +18,34 @@ import type {
 
 export namespace DiagnosticFinding {
   export type PropertyKeys =
-    | 'confidenceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'detectedAt'
     | 'egressPermitted'
+    | 'emittedAt'
     | 'entityId'
     | 'executionMode'
-    | 'findingType'
+    | 'findingCode'
     | 'governanceStatus'
-    | 'isResolved'
-    | 'severityLevel'
+    | 'narrative'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'requiresCouncilApproval'
+    | 'severity'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly finding: ImprovementProposal.ObjectSet;
-    readonly findings: $SingleLinkAccessor<FactoryStation>;
-    readonly findingsRef3: $SingleLinkAccessor<VisionDetection>;
+    readonly proposals: ImprovementProposal.ObjectSet;
+    readonly referencedStations: FactoryStation.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,15 +55,15 @@ export namespace DiagnosticFinding {
     /**
      *   property status: active
      *
-     *   display name: 'DetectedAt'
-     */
-    readonly detectedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EmittedAt'
+     */
+    readonly emittedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -78,9 +79,9 @@ export namespace DiagnosticFinding {
     /**
      *   property status: active
      *
-     *   display name: 'FindingType'
+     *   display name: 'FindingCode'
      */
-    readonly findingType: $PropType['string'] | undefined;
+    readonly findingCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -90,15 +91,33 @@ export namespace DiagnosticFinding {
     /**
      *   property status: active
      *
-     *   display name: 'IsResolved'
+     *   display name: 'Narrative'
      */
-    readonly isResolved: $PropType['boolean'] | undefined;
+    readonly narrative: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeverityLevel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly severityLevel: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequiresCouncilApproval'
+     */
+    readonly requiresCouncilApproval: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Severity'
+     */
+    readonly severity: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +160,7 @@ export interface DiagnosticFinding extends $ObjectTypeDefinition {
     strictProps: DiagnosticFinding.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DiagnosticFinding';
-    description: "A computed diagnostic observation about a station or line, produced by Itonami's analyze and inspect methods.";
+    description: "An analytical finding produced by Itonami's analyze pipeline, synthesizing telemetry and vision data into an actionable observation.";
     displayName: 'Diagnostic Finding';
     icon: {
       type: 'blueprint';
@@ -150,15 +169,14 @@ export interface DiagnosticFinding extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      finding: $ObjectMetadata.Link<ImprovementProposal, true>;
-      findings: $ObjectMetadata.Link<FactoryStation, false>;
-      findingsRef3: $ObjectMetadata.Link<VisionDetection, false>;
+      proposals: $ObjectMetadata.Link<ImprovementProposal, true>;
+      referencedStations: $ObjectMetadata.Link<FactoryStation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +185,9 @@ export interface DiagnosticFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +197,15 @@ export interface DiagnosticFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DetectedAt'
-       */
-      detectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EmittedAt'
+       */
+      emittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +221,9 @@ export interface DiagnosticFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FindingType'
+       *   display name: 'FindingCode'
        */
-      findingType: $PropertyDef<'string', 'nullable', 'single'>;
+      findingCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,15 +233,33 @@ export interface DiagnosticFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsResolved'
+       *   display name: 'Narrative'
        */
-      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      narrative: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityLevel'
+       *   display name: 'OntologyVerificationState'
        */
-      severityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequiresCouncilApproval'
+       */
+      requiresCouncilApproval: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Severity'
+       */
+      severity: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

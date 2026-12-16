@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FactoryStation } from './FactoryStation.js';
+import type { ImprovementProposal } from './ImprovementProposal.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,39 @@ import type {
 
 export namespace OpsHistoryEntry {
   export type PropertyKeys =
+    | 'actorDid'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'eventPayload'
     | 'eventType'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isArchived'
+    | 'immutable'
     | 'occurredAt'
+    | 'ontologyVerificationState'
+    | 'payloadDigest'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly historyEntries: $SingleLinkAccessor<FactoryStation>;
+    readonly proposal: $SingleLinkAccessor<ImprovementProposal>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActorDid'
+     */
+    readonly actorDid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,12 +71,6 @@ export namespace OpsHistoryEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EventPayload'
-     */
-    readonly eventPayload: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EventType'
      */
     readonly eventType: $PropType['string'] | undefined;
@@ -79,15 +89,33 @@ export namespace OpsHistoryEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IsArchived'
+     *   display name: 'Immutable'
      */
-    readonly isArchived: $PropType['boolean'] | undefined;
+    readonly immutable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'OccurredAt'
      */
     readonly occurredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PayloadDigest'
+     */
+    readonly payloadDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +158,8 @@ export interface OpsHistoryEntry extends $ObjectTypeDefinition {
     strictProps: OpsHistoryEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OpsHistoryEntry';
-    description: 'An immutable historical record of an operations event, used for trend analysis and audit trail.';
-    displayName: 'Operations History Entry';
+    description: 'An immutable audit record of an operational event, decision, or state transition within the Itonami observation pipeline.';
+    displayName: 'Ops History Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +167,30 @@ export interface OpsHistoryEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      historyEntries: $ObjectMetadata.Link<FactoryStation, false>;
+      proposal: $ObjectMetadata.Link<ImprovementProposal, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActorDid'
+       */
+      actorDid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,12 +212,6 @@ export interface OpsHistoryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EventPayload'
-       */
-      eventPayload: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EventType'
        */
       eventType: $PropertyDef<'string', 'nullable', 'single'>;
@@ -196,15 +230,33 @@ export interface OpsHistoryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsArchived'
+       *   display name: 'Immutable'
        */
-      isArchived: $PropertyDef<'boolean', 'nullable', 'single'>;
+      immutable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'OccurredAt'
        */
       occurredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PayloadDigest'
+       */
+      payloadDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

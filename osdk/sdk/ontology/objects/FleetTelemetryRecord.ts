@@ -17,23 +17,33 @@ import type {
 
 export namespace FleetTelemetryRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'ingestedAt'
-    | 'metricName'
+    | 'isAnomalous'
+    | 'metricUnit'
     | 'metricValue'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sensorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly telemetryRecord: FactoryStation.ObjectSet;
+    readonly station: $SingleLinkAccessor<FactoryStation>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,15 +83,33 @@ export namespace FleetTelemetryRecord {
     /**
      *   property status: active
      *
-     *   display name: 'MetricName'
+     *   display name: 'IsAnomalous'
      */
-    readonly metricName: $PropType['string'] | undefined;
+    readonly isAnomalous: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MetricUnit'
+     */
+    readonly metricUnit: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'MetricValue'
      */
     readonly metricValue: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface FleetTelemetryRecord extends $ObjectTypeDefinition {
     strictProps: FleetTelemetryRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FleetTelemetryRecord';
-    description: 'A telemetry data point ingested from the fleet-ops seed stream, representing sensor or machine-state readings across the factory network.';
+    description: 'A single telemetry data point ingested from a factory station, representing sensor or MES readings at a point in time.';
     displayName: 'Fleet Telemetry Record';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,24 @@ export interface FleetTelemetryRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      telemetryRecord: $ObjectMetadata.Link<FactoryStation, true>;
+      station: $ObjectMetadata.Link<FactoryStation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +224,33 @@ export interface FleetTelemetryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MetricName'
+       *   display name: 'IsAnomalous'
        */
-      metricName: $PropertyDef<'string', 'nullable', 'single'>;
+      isAnomalous: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MetricUnit'
+       */
+      metricUnit: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'MetricValue'
        */
       metricValue: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
