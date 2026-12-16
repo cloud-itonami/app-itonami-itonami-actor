@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DiagnosticFinding } from './DiagnosticFinding.js';
+import type { FactoryStation } from './FactoryStation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,41 +17,51 @@ import type {
 
 export namespace VisionDetection {
   export type PropertyKeys =
-    | 'captureTimestamp'
-    | 'confidenceScore'
+    | 'canonicalTargetId'
+    | 'confidence'
     | 'createdAt'
+    | 'detectedAt'
     | 'detectionClass'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isFlaggedForReview'
+    | 'imageRef'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'reviewed'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly detection: DiagnosticFinding.ObjectSet;
+    readonly station: $SingleLinkAccessor<FactoryStation>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CaptureTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly captureTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'Confidence'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly confidence: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DetectedAt'
+     */
+    readonly detectedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +95,27 @@ export namespace VisionDetection {
     /**
      *   property status: active
      *
-     *   display name: 'IsFlaggedForReview'
+     *   display name: 'ImageRef'
      */
-    readonly isFlaggedForReview: $PropType['boolean'] | undefined;
+    readonly imageRef: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Reviewed'
+     */
+    readonly reviewed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface VisionDetection extends $ObjectTypeDefinition {
     strictProps: VisionDetection.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VisionDetection';
-    description: 'A single detection event from the vision-detections seed stream, capturing observed visual anomalies or quality signals.';
+    description: 'A detection event produced by the vision pipeline, identifying anomalies, defects, or notable events at a factory station.';
     displayName: 'Vision Detection';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface VisionDetection extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      detection: $ObjectMetadata.Link<DiagnosticFinding, true>;
+      station: $ObjectMetadata.Link<FactoryStation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,21 +182,27 @@ export interface VisionDetection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CaptureTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      captureTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'Confidence'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      confidence: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DetectedAt'
+       */
+      detectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +236,27 @@ export interface VisionDetection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFlaggedForReview'
+       *   display name: 'ImageRef'
        */
-      isFlaggedForReview: $PropertyDef<'boolean', 'nullable', 'single'>;
+      imageRef: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Reviewed'
+       */
+      reviewed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

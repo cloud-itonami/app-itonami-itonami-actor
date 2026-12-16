@@ -11,20 +11,26 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace ingestVisionDetection {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    captureTimestamp: {
-      displayName: 'CaptureTimestamp';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
-    confidenceScore: {
-      displayName: 'ConfidenceScore';
+    confidence: {
+      displayName: 'Confidence';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    detectedAt: {
+      displayName: 'DetectedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -59,8 +65,26 @@ export namespace ingestVisionDetection {
       nullable: false;
       type: 'string';
     };
-    isFlaggedForReview: {
-      displayName: 'IsFlaggedForReview';
+    imageRef: {
+      displayName: 'ImageRef';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewed: {
+      displayName: 'Reviewed';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -80,14 +104,16 @@ export namespace ingestVisionDetection {
   };
 
   /**
-   * Ingests a new vision detection event from the scancycle-stream pipeline.
+   * Ingests a vision pipeline detection event, linking it to the relevant factory station for diagnostic analysis.
    */
   export interface Params {
-    readonly captureTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly confidenceScore: ActionParam.PrimitiveType<'double'>;
+    readonly confidence: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly detectedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly detectionClass: ActionParam.PrimitiveType<'string'>;
 
@@ -99,7 +125,13 @@ export namespace ingestVisionDetection {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isFlaggedForReview?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly imageRef?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reviewed?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace ingestVisionDetection {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Ingests a new vision detection event from the scancycle-stream pipeline.
+     * Ingests a vision pipeline detection event, linking it to the relevant factory station for diagnostic analysis.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: ingestVisionDetection.Params,
@@ -124,28 +156,32 @@ export namespace ingestVisionDetection {
 }
 
 /**
- * Ingests a new vision detection event from the scancycle-stream pipeline.
+ * Ingests a vision pipeline detection event, linking it to the relevant factory station for diagnostic analysis.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} captureTimestamp
- * @param {ActionParam.PrimitiveType<"double">} confidenceScore
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} confidence
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} detectedAt
  * @param {ActionParam.PrimitiveType<"string">} detectionClass
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isFlaggedForReview]
+ * @param {ActionParam.PrimitiveType<"string">} [imageRef]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [reviewed]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface ingestVisionDetection extends ActionDefinition<ingestVisionDetection.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'ingestVisionDetection';
-    description: 'Ingests a new vision detection event from the scancycle-stream pipeline.';
+    description: 'Ingests a vision pipeline detection event, linking it to the relevant factory station for diagnostic analysis.';
     displayName: 'Ingest Vision Detection';
     modifiedEntities: {
       VisionDetection: {
